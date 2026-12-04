@@ -1,0 +1,1569 @@
+
+/* Importa fontes para um estilo mais "gamer" e legível */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');
+
+/* Estilos globais para a página */
+body {
+    font-family: 'Bebas Neue', sans-serif; /* Altere para 'Poppins' se preferir o estilo mais arredondado */
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #000000; /* Fundo preto escuro */
+    color: #ffffff; /* Texto branco */
+    min-height: 100vh;
+}
+
+/* Container principal para o layout da página */
+.container-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Estilos para o cabeçalho */
+.header-main {
+    background-color: #0a0a0a; /* Preto levemente mais claro para destacar do fundo */
+    border-bottom: 2px solid #ff0000; /* Linha de destaque vermelha */
+    box-shadow: 0 4px 6px rgba(255, 0, 0, 0.1);
+    width: 100%;
+    padding: 1rem;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Estilos para o menu de navegação */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    color: #ff0000; /* Vermelho */
+}
+
+.span {
+    text-align: center;
+}
+
+.nav-logo img {
+    width: 3rem;
+    height: 3rem;
+    margin-right: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-link {
+    font-size: 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: #ff0000; /* Hover vermelho */
+}
+
+/* Estilos para o título */
+h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Estilos para o conteúdo principal */
+.main-content {
+    background-color: #111111; /* Fundo cinza bem escuro */
+    margin: 1.25rem auto;
+    border: 1px solid #333333;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    width: 90%;
+    max-width: 1000px;
+    box-sizing: border-box;
+}
+
+/* Mensagem de alerta */
+.mensagem-alerta {
+    text-align: center;
+    font-weight: bold;
+    color: #ff0000; /* Vermelho */
+}
+
+/* Estilos para o formulário de pesquisa */
+.form-pesquisa {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-pesquisa {
+    width: 100%;
+    padding: 0.5rem;
+    border: 2px solid #333333;
+    border-radius: 0.375rem;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.input-pesquisa:focus {
+    border-color: #ff0000;
+    outline: none;
+}
+
+.botao-pesquisa {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #ff0000;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.botao-pesquisa:hover {
+    background-color: #ff0000;
+    color: #ffffff;
+}
+
+/* Estilos para a tabela */
+.tabela-container {
+    overflow-x: auto; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: #111111; 
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+thead th {
+    font-family: 'Inter', sans-serif;
+    background-color: #ff0000; /* Cabeçalho vermelho */
+    color: #ffffff; /* Texto branco */
+    padding: 0.75rem;
+    text-align: center;
+}
+
+tbody tr {
+    background-color: #0a0a0a;
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #111111; 
+}
+
+tbody tr:hover {
+    background-color: #222222; /* Hover nas linhas da tabela */
+}
+
+td {
+    padding: 0.75rem;
+    border: 1px solid #333333; /* Borda discreta */
+    text-align: center;
+    color: #ffffff; /* Texto claro nas células */
+}
+
+/* Imagem dos produtos na tabela */
+.imagem-produto-tabela {
+    width: 80px;
+    height: auto;
+}
+
+/* Estilos para os botões de ação na tabela */
+.form-acoes {
+    display: inline-block;
+    margin: 0 0.25rem;
+}
+
+.botao-acao {
+    font-size: 1.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #ff0000;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ffffff;
+    background-color: #1a1a1a;
+}
+
+.botao-acao .incluir {
+    color: #ff0000;
+}
+
+.botao-acao.editar:hover {
+    background-color: #ff0000;
+}
+
+.botao-acao.remover:hover {
+    background-color: #ff0000;
+}
+
+.botao-acao.botao-incluir {
+    background-color: #ff0000;
+    color: #ffffff;
+    border: none;
+}
+
+.botao-acao.botao-incluir:hover {
+    background-color: #cc0000;
+}
+
+/* Estilos para a página de login/cadastro */
+.card-login {
+    padding: 2rem;
+    background-color: #111111; 
+    border: 2px solid #ff0000; /* Borda vermelha */
+    max-width: 350px;
+    margin: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2);
+}
+
+.card-title {
+    color: #ff0000;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-form {
+    padding: 0.5rem;
+    border: 1px solid #333333;
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 0.375rem;
+}
+
+.input-form:focus {
+    border-color: #ff0000;
+    outline: none;
+}
+
+.botao-form {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+    font-weight: bold;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.botao-entrar {
+    background-color: #ff0000; 
+}
+
+.botao-entrar:hover {
+    background-color: #cc0000;
+}
+
+.botao-cadastrar {
+    background-color: #333333; 
+}
+
+.botao-cadastrar:hover {
+    background-color: #555555;
+}
+
+.label {
+    color: #ffffff;
+}
+
+.link-claro {
+    color: #ff0000;
+    text-decoration: none;
+}
+
+.link-claro:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para a página de produtos em formato de cards */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card-produto {
+    background-color: #111111; 
+    border: 1px solid #ff0000; 
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(255, 0, 0, 0.2);
+}
+
+.produto-imagem-container {
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.produto-imagem {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.375rem;
+}
+
+.produto-info {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.produto-nome {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.acoes-card {
+    display: flex;
+    justify-content: space-around;
+    gap: 0.5rem;
+}
+
+/* Estilos para o painel de dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    background-color: #111111;
+    border: 1px solid #333333; 
+    border-left: 4px solid #ff0000; /* Detalhe lateral vermelho */
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    color: #cccccc;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff0000;
+}
+
+.acoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+/* Container que organiza os cards lado a lado responsivamente */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* O Card inteiro */
+.card-produto {
+    background-color: #1a1a1a; 
+    border: 1px solid rgba(255, 0, 0, 0.4); 
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efeito ao passar o rato por cima do card */
+.card-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(255, 0, 0, 0.15);
+    border: 1px solid rgba(255, 0, 0, 0.8);
+}
+
+/* Container da imagem para afastar o texto */
+.produto-imagem-container {
+   width: 100%;
+    height: 200px; /* Altura fixa no contentor */
+    background-color: #000;
+    border-radius: 8px;
+    margin-bottom: 20px !important; /* O !important força o espaço abaixo da imagem */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Corta qualquer coisa que tente sair da caixa */ 
+}
+
+/* Estilo da Imagem */
+.produto-imagem {
+   width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: transparent; 
+    margin: 0 !important; /* Remove qualquer margem antiga que esteja a puxar o texto */
+    padding: 0 !important;
+}
+
+/* Informações de texto */
+.produto-info h3 {
+    color: red;
+    font-size: 22px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.produto-info p {
+    color: #cccccc;
+    font-size: 15px;
+    margin: 6px 0;
+}
+
+.produto-info strong {
+    color: #ffffff;
+}
+
+/* Botões de Ação na parte de baixo do card */
+.acoes-card {
+    display: flex;
+    justify-content: space-evenly; 
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #333; 
+}
+
+/* Estilo dos botões */
+.acoes-card .botao-acao {
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+/* Efeito ao passar o rato nos botões */
+.acoes-card .botao-acao.editar:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+}
+
+.acoes-card .botao-acao.remover:hover {
+    background-color: rgba(255, 0, 0, 0.3);
+    border-color: red;
+}
+ .cabecalho-itens {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Alinha todos os itens verticalmente no meio */
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+/* Faz com que as três áreas ocupem o mesmo espaço, forçando o título para o centro exato */
+.area-pesquisa, .area-titulo, .area-botao {
+    flex: 1; 
+}
+
+/* Mantém o botão de + encostado na direita */
+.area-botao {
+    display: flex;
+    justify-content: flex-end; 
+}
+
+.area-titulo h2 {
+    text-align: center;
+    color: red;
+    font-size: 60px; /* Ajuste o tamanho se precisar */
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* Estilo básico para o botão + (ajuste com as classes que você já usa) */
+.btn-add {
+    background-color: red;
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+}
+
+/* =========================================
+NOVO LAYOUT EM COLUNA (SIDEBAR)
+========================================= */
+.layout-colunas-novo {
+display: flex;
+min-height: 100vh; /* Ocupa 100% da altura da tela */
+background-color: #121212; /* Fundo escuro igual da imagem */
+font-family: Arial, sans-serif;
+}
+/* Barra Lateral */
+.sidebar-nova {
+width: 260px;
+background-color: #1a1a1a;
+display: flex;
+flex-direction: column;
+padding: 20px;
+box-sizing: border-box;
+border-right: 1px solid #333;
+}
+.sidebar-ampliada {
+    width: 55%;
+    background-color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    border-right: 1px solid #333;
+    background-image: url('/img/IMG TRACK ESPORT.jpg');
+}
+.sidebar-topo-ampliada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    color: #e50914; /* Vermelho Track Sports */
+    font-size: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+.linha-vermelha {
+    width: 10%;
+    height: 0;
+    border: 2px solid red;
+}
+.titulo-sidebar {
+    font-size: 50px;
+    font-family: 'inter';
+    color: white;
+}
+.destaque-titulo-sidebar {
+    color: red;
+}
+/* Logo */
+.sidebar-logo-nova {
+display: flex;
+align-items: center;
+gap: 15px;
+color: #e50914; /* Vermelho Track Sports */
+font-size: 1.5rem;
+font-family: 'Bebas Neue', sans-serif;
+margin-bottom: 40px;
+letter-spacing: 1px;
+}
+/* Menu de Links Verticais */
+.sidebar-nav-nova {
+flex: 1; /* Faz essa área expandir e empurrar o Login para baixo */
+}
+.menu-vertical-novo {
+list-style: none;
+padding: 0;
+margin: 0;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.link-vertical-novo {
+color: #b3b3b3;
+text-decoration: none;
+font-size: 1rem;
+display: flex;
+align-items: center;
+padding: 12px 15px;
+border-radius: 8px;
+transition: all 0.3s ease;
+}
+.link-vertical-novo:hover {
+background-color: #333;
+color: #fff;
+}
+/* Botão de Login Específico */
+.sidebar-footer-nova {
+margin-top: 20px;
+border-top: 1px solid #333;
+padding-top: 20px;
+}
+.btn-login-novo {
+background-color: #e50914; /* Botão vermelho */
+color: white;
+font-weight: bold;
+justify-content: center;
+}
+.btn-login-novo:hover {
+background-color: #ff1a26; /* Vermelho mais claro ao passar o mouse */
+}
+/* Área Direita (Conteúdo) */
+.conteudo-principal-novo {
+flex: 1;
+display: flex;
+flex-direction: column;
+padding: 30px;
+box-sizing: border-box;
+background-color: #0f0f0f;
+color: white; /* Deixa os textos das páginas brancos */
+}
+.area-renderizacao {
+flex: 1; /* Mantém o rodapé lá embaixo */
+}
+.rodape-novo {
+text-align: center;
+color: #666;
+padding-top: 20px;
+font-size: 0.9rem;
+}
+
+.botao-sair {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    background-color: #ff0000;
+    color: #ffffff !important;
+    padding: 10px 25px;
+    border-radius: 8px;
+    text-decoration: none !important;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-sair:hover {
+    background-color: #b00000;
+    color: white !important;
+}
+
+.link-vertical-novo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.link-vertical-novo i {
+    width: 22px;
+    font-size: 18px;
+    text-align: center;
+    color: #e51b2b;
+    transition: 0.3s;
+}
+
+.link-vertical-novo:hover i {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/*TRACKSPORT - CADASTRAR MOVIMENTAÇÃO */
+
+.movimentacao-container {
+    width: 100%;
+    min-height: 85vh;
+    padding: 40px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101012;
+    box-sizing: border-box;
+}
+
+.movimentacao-card {
+    width: 100%;
+    max-width: 850px;
+    background: #18181b;
+    border: 1px solid #333;
+    border-top: 4px solid #e51b2b;
+    border-radius: 15px;
+    padding: 35px 40px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+.movimentacao-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.movimentacao-icone {
+    font-size: 35px;
+}
+
+.movimentacao-header h1 {
+    color: #e51b2b;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.movimentacao-header p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* FORMULÁRIO */
+
+.form-movimentacao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo-movimentacao {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-movimentacao label {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.campo-movimentacao input,
+.campo-movimentacao select,
+.campo-movimentacao textarea {
+    width: 100%;
+    min-width: 0;
+    background: #090909;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.campo-movimentacao input,
+.campo-movimentacao select {
+    height: 47px;
+}
+
+.campo-movimentacao textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.campo-movimentacao input:focus,
+.campo-movimentacao select:focus,
+.campo-movimentacao textarea:focus {
+    border-color: #e51b2b;
+    box-shadow: 0 0 0 3px rgba(229, 27, 43, 0.15);
+}
+
+/* CAMPOS QUE OCUPAM A LINHA TODA */
+
+.campo-descricao,
+.campo-usuario {
+    grid-column: span 2;
+}
+
+/* BOTÕES */
+
+.acoes-movimentacao {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.botao-voltar-mov,
+.botao-salvar-mov {
+    min-width: 150px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-voltar-mov {
+    background: transparent;
+    border: 1px solid #555;
+    color: #fff;
+}
+
+.botao-voltar-mov:hover {
+    background: #333;
+}
+
+.botao-salvar-mov {
+    background: #e51b2b;
+    color: #fff;
+    border: none;
+}
+
+.botao-salvar-mov:hover {
+    background: #b91220;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 27, 43, 0.25);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .movimentacao-container {
+        padding: 20px 12px;
+    }
+
+    .movimentacao-card {
+        padding: 25px 18px;
+    }
+
+    .form-movimentacao {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-descricao,
+    .campo-usuario,
+    .acoes-movimentacao {
+        grid-column: span 1;
+    }
+
+    .acoes-movimentacao {
+        flex-direction: column-reverse;
+    }
+
+    .botao-voltar-mov,
+    .botao-salvar-mov {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+
+
+/* ======================================
+   TRACKSPORT - ALTERAR PRODUTO
+====================================== */
+
+.produto-editar-container {
+    width: 100%;
+    min-height: 85vh;
+    padding: 40px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101012;
+    box-sizing: border-box;
+}
+
+.produto-editar-card {
+    width: 100%;
+    max-width: 850px;
+    background: #18181b;
+    border: 1px solid #333;
+    border-top: 4px solid #e51b2b;
+    border-radius: 15px;
+    padding: 35px 40px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.produto-editar-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.produto-editar-icone {
+    font-size: 35px;
+}
+
+.produto-editar-header h1 {
+    color: #e51b2b;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.produto-editar-header p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* FORMULÁRIO */
+
+.form-produto-editar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo-produto-editar {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-produto-editar label {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.campo-produto-editar input,
+.campo-produto-editar select {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    background: #090909;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+/* FOCO DOS CAMPOS */
+
+.campo-produto-editar input:focus,
+.campo-produto-editar select:focus {
+    border-color: #e51b2b;
+    box-shadow: 0 0 0 3px rgba(229, 27, 43, 0.15);
+}
+
+/* IMAGEM OCUPA A LINHA TODA */
+
+.campo-imagem-produto {
+    grid-column: span 2;
+}
+
+/* BOTÕES */
+
+.acoes-produto-editar {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.botao-voltar-produto,
+.botao-salvar-produto {
+    min-width: 160px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-voltar-produto {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+}
+
+.botao-voltar-produto:hover {
+    background: #333;
+}
+
+.botao-salvar-produto {
+    background: #e51b2b;
+    color: white;
+    border: none;
+}
+
+.botao-salvar-produto:hover {
+    background: #b91220;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 27, 43, 0.25);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .produto-editar-container {
+        padding: 20px 12px;
+    }
+
+    .produto-editar-card {
+        padding: 25px 18px;
+    }
+
+    .form-produto-editar {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-imagem-produto,
+    .acoes-produto-editar {
+        grid-column: span 1;
+    }
+
+    .acoes-produto-editar {
+        flex-direction: column-reverse;
+    }
+
+    .botao-voltar-produto,
+    .botao-salvar-produto {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+/* TABELA DE CATEGORIAS */
+.tabela-container {
+width: 100%;
+overflow-x: auto;
+background: #080808;
+border-radius: 10px;
+}
+.tabela-container table {
+width: 100%;
+border-collapse: collapse;
+color: #ffffff;
+background: #080808;
+}
+/* CABEÇALHO VERMELHO */
+.tabela-container thead {
+background: #ed0000;
+color: #ffffff;
+}
+.tabela-container thead td {
+padding: 12px;
+font-weight: bold;
+text-align: center;
+}
+/* LINHAS */
+.tabela-container tbody tr {
+background: #101010;
+transition: 0.2s;
+}
+.tabela-container tbody tr:nth-child(even) {
+background: #242424;
+}
+.tabela-container tbody tr:hover {
+background: #383838;
+}
+.tabela-container tbody td {
+padding: 12px;
+text-align: center;
+border: 1px solid #333333;
+}
+/* BOTÕES DE AÇÃO */
+.botao-acao {
+background: #171717;
+color: white;
+border: 1px solid #ed0000;
+border-radius: 6px;
+padding: 7px 12px;
+cursor: pointer;
+}
+.botao-acao:hover {
+background: #ed0000;
+}
+/* BOTÃO ADICIONAR */
+.header-content .botao-acao {
+background: #ed0000;
+color: white;
+font-size: 20px;
+border: none;
+border-radius: 8px;
+}
+.header-content .botao-acao:hover {
+background: #bd0000;
+}
+/* MENSAGEM */
+.mensagem-alerta {
+color: white;
+background: #242424;
+border-left: 4px solid #ed0000;
+padding: 12px;
+border-radius: 5px;
+}
+
+
+/* LOGIN TRACK SPORTS */
+.card-login {
+width: 100%;
+max-width: 575px;
+padding: 50px;
+margin: 0 auto;
+background: #151515;
+border: 1px solid #ed1c2e;
+border-radius: 20px;
+box-shadow: 0 0 20px rgba(237, 28, 46, 0.10);
+}
+/* TITULO */
+.login-header {
+text-align: center;
+margin-bottom: 40px;
+}
+.card-login .card-title {
+color: #ed1c2e;
+font-size: 32px;
+text-align: center;
+margin: 0;
+}
+/* CAMPOS */
+.campo-login {
+margin-bottom: 30px;
+}
+.card-login .label {
+display: block;
+color: white;
+font-size: 17px;
+margin-bottom: 12px;
+}
+.input-container {
+position: relative;
+}
+.input-icon {
+position: absolute;
+left: 15px;
+top: 17px;
+color: #ed1c2e;
+}
+.input-container .input-form {
+width: 100%;
+height: 55px;
+padding: 10px 45px;
+background: #080808;
+border: 1px solid #444;
+border-radius: 10px;
+color: white;
+font-size: 15px;
+}
+.input-container .input-form:focus {
+border-color: #ed1c2e;
+outline: none;
+}
+.input-container .input-form::placeholder {
+color: #777;
+}
+/* MOSTRAR SENHA */
+.mostrar-senha {
+position: absolute;
+right: 15px;
+top: 15px;
+background: none;
+border: none;
+color: #ed1c2e;
+cursor: pointer;
+font-size: 18px;
+}
+/* BOTÃO ENTRAR */
+.botao-entrar {
+width: 100%;
+height: 55px;
+background: #ed1c2e;
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+.botao-entrar:hover {
+background: #c91425;
+}
+/* CADASTRO */
+.login-footer {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 35px;
+color: #aaa;
+font-size: 15px;
+}
+.login-footer .link-claro {
+color: #ed1c2e;
+text-decoration: none;
+font-weight: bold;
+}
+.login-footer .link-claro:hover {
+text-decoration: underline;
+}
+/* MENSAGEM */
+.card-login .mensagem-alerta {
+color: #ff5555;
+background: #2b1013;
+border: 1px solid #ed1c2e;
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 20px;
+}
+/* CELULAR */
+@media (max-width: 600px) {
+.card-login {
+padding: 30px 20px;
+}
+.card-login .card-title {
+font-size: 25px;
+}
+}
+/* ÍCONE DE USUÁRIO */
+.icone-usuario {
+position: absolute;
+left: 20px;
+top: 18px;
+width: 12px;
+height: 12px;
+background: #ed1c2e;
+border-radius: 50%;
+}
+.icone-usuario::after {
+content: "";
+position: absolute;
+top: 13px;
+left: -5px;
+width: 22px;
+height: 12px;
+background: #ed1c2e;
+border-radius: 10px 10px 2px 2px;
+}
+/* ÍCONE DE CADEADO */
+.icone-cadeado {
+position: absolute;
+left: 20px;
+top: 22px;
+width: 17px;
+height: 15px;
+background: #ed1c2e;
+border-radius: 3px;
+}
+.icone-cadeado::before {
+content: "";
+position: absolute;
+left: 3px;
+top: -10px;
+width: 7px;
+height: 10px;
+border: 2px solid #ed1c2e;
+border-radius: 8px 8px 0 0;
+}
+/* CADASTRO TRACK SPORTS */
+.card-cadastro {
+width: 100%;
+max-width: 575px;
+padding: 50px;
+margin: 0 auto;
+background: #151515;
+border: 1px solid #ed1c2e;
+border-radius: 20px;
+box-shadow: 0 0 20px rgba(237, 28, 46, 0.10);
+}
+/* CABEÇALHO */
+.cadastro-header {
+text-align: center;
+margin-bottom: 35px;
+}
+.card-cadastro .card-title {
+color: #ed1c2e;
+font-size: 32px;
+margin: 0 0 10px;
+}
+.cadastro-header p {
+color: #aaa;
+font-size: 15px;
+}
+/* CAMPOS */
+.campo-cadastro {
+margin-bottom: 25px;
+}
+.card-cadastro .label {
+display: block;
+color: white;
+font-size: 17px;
+margin-bottom: 12px;
+}
+.card-cadastro .input-form {
+width: 100%;
+height: 55px;
+padding: 10px 15px;
+background: #080808;
+border: 1px solid #444;
+border-radius: 10px;
+color: white;
+font-size: 15px;
+}
+.card-cadastro .input-form:focus {
+border-color: #ed1c2e;
+outline: none;
+}
+.card-cadastro .input-form::placeholder {
+color: #777;
+}
+/* BOTÃO DE SENHA */
+.card-cadastro .input-container {
+position: relative;
+}
+.card-cadastro .input-container .input-form {
+padding-right: 50px;
+}
+.card-cadastro .mostrar-senha {
+position: absolute;
+right: 12px;
+top: 13px;
+background: none;
+border: none;
+color: #ed1c2e;
+cursor: pointer;
+font-size: 18px;
+}
+/* BOTÃO CADASTRAR */
+.botao-cadastrar {
+width: 100%;
+height: 55px;
+background: #ed1c2e;
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+.botao-cadastrar:hover {
+background: #c91425;
+}
+/* RODAPÉ */
+.cadastro-footer {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 30px;
+color: #aaa;
+font-size: 15px;
+}
+.cadastro-footer .link-claro {
+color: #ed1c2e;
+text-decoration: none;
+font-weight: bold;
+}
+.cadastro-footer .link-claro:hover {
+text-decoration: underline;
+}
+/* MENSAGEM */
+.card-cadastro .mensagem-alerta {
+color: #ff5555;
+background: #2b1013;
+border: 1px solid #ed1c2e;
+border-radius: 8px;
+padding: 12px;
+margin-bottom: 20px;
+}
+/* CELULAR */
+@media (max-width: 600px) {
+.card-cadastro {
+padding: 30px 20px;
+}
+.card-cadastro .card-title {
+font-size: 26px;
+}
+}
+
+
+/* CADASTRO DE CATEGORIA */
+
+.card-categoria {
+    max-width: 650px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 45px;
+    box-sizing: border-box;
+    border: 1px solid #c8102e;
+    border-radius: 20px;
+    background: #151515;
+    box-shadow: 0 0 20px rgba(200, 16, 46, 0.12);
+}
+
+.categoria-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.categoria-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.categoria-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.categoria-header p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.campo-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.card-categoria .label {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.card-categoria .input-form {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    background: #080808;
+    border: 1px solid #383838;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.card-categoria .input-form:focus {
+    border-color: #c8102e;
+    box-shadow: 0 0 8px rgba(200, 16, 46, 0.3);
+}
+
+.card-categoria .input-form::placeholder {
+    color: #777;
+}
+
+.card-categoria .botao-cadastrar {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: #c8102e;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card-categoria .botao-cadastrar:hover {
+    background: #a50d26;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 16, 46, 0.25);
+}
+
+.categoria-voltar {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.categoria-voltar .link-claro {
+    color: #ff263f;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.categoria-voltar .link-claro:hover {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .card-categoria {
+        padding: 30px 20px;
+    }
+
+    .categoria-header h1 {
+        font-size: 24px;
+    }
+}

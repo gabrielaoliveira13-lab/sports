@@ -1,0 +1,39 @@
+<div class="card-login">
+    <h1 class="card-title">Alterar produto</h1>
+    <form action="/produtos/alterar/ <%= produto.id_produto %>" method="post" class="form-login">
+
+        <label for="nome_produto" class="label">Nome do produto: </label>
+        <input type="text" id="nome_produto" name="nome_produto" value="<%= produto.nome_produto %>" class="input-form" required>
+
+
+        <label for="estoque" class="label">Estoque: </label>
+        <input type="number" id="estoque" name="estoque" value="<%= produto.estoque %>" class="input-form">
+
+         <label for="estoque_minimo" class="label">Estoque Mínimo: </label>
+        <input type="number" id="estoque_minimo" name="estoque_minimo" value="<%= produto.estoque_minimo %>" class="input-form">
+
+
+        <label for="valor" class="label">Valor: </label>
+        <input type="number" id="valor" name="valor" value="<%= produto.valor %>" step="0.01" class="input-form">
+
+        <label for="iamgem" class="label">Imagem (URL): </label>
+        <input type="text" id="imagem" name="imagem" value="<%= produto.imagem %>" class="input-form">
+
+        <label for="categoria" class="label">Categoria</label>
+        <select id="categoria"  name="id_categoria" class="input-form">
+            <% categorias.forEach(categoria => { %>
+                <option value="<%= categoria.id_categoria %>"
+                    <%= categoria.id_categoria === produto.id_categoria ?
+                    'selected' : '' %>>
+                    <%= categoria.nome %>
+                </option>
+            <% }) %>
+        </select>
+        <button type="submit" class="botao-form botao-cadastrar">Salvar
+        </button>
+        <a href="/produtos/listar" class="link-claro">Voltar</a>
+
+    </form>
+
+    </form>
+</div>

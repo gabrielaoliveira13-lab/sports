@@ -1,0 +1,36 @@
+
+<div class="card card-login card-categoria">
+
+    <div class="categoria-header">
+        <h1>Cadastro de Categoria</h1>
+        <p>Organize os produtos do seu estoque</p>
+    </div>
+
+    <form action="/categorias/cadastro" method="post" class="form-login">
+
+        <div class="campo-categoria">
+            <label for="nome" class="label">Nome da categoria</label>
+
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                required
+                class="input-form"
+                placeholder="Ex: Camisas, Bolas, Tênis..."
+            >
+        </div>
+
+        <button type="submit" class="botao-form botao-cadastrar">
+            Cadastrar Categoria
+        </button>
+
+    </form>
+
+    <div class="categoria-voltar">
+        <a href="/categorias/listar" class="link-claro">
+            ← Voltar para lista de categorias
+        </a>
+    </div>
+
+</div>

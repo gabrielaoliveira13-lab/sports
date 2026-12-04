@@ -1,0 +1,265 @@
+<!-- Importa a biblioteca Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  .dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dashboard-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    background-color: #201d16;
+    color: #f7f3e9;
+    border: 1px solid #d4c0a5;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dashboard-card-title {
+    font-size: 1rem;
+    color: #d4c0a5;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .dashboard-card-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+  }
+
+  .chart-card {
+    height: 400px;
+    justify-content: flex-start;
+  }
+
+  .chart-wrapper {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .tabela-container {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f7f3e9;
+    color: #201d16;
+    border: 1px solid #d4c0a5;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .tabela-container table {
+    width: 100% !important;
+    min-width: 650px;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+  }
+
+  .tabela-container th,
+  .tabela-container td {
+    padding: 12px 10px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    word-wrap: break-word;
+    border-bottom: 1px solid #d4c0a5;
+  }
+
+  .tabela-container td:nth-child(5) {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<main>
+  <div style="display: flex; justify-content: center; margin-top: 10px;">
+    <h2 style="margin: 0; color: red; font-size: 60px; font-family: 'Bebas Neue', 'Impact', sans-serif; letter-spacing: 2px;">
+      Dashboard
+    </h2>
+  </div>
+
+  <% if (mensagem) { %>
+    <p style="text-align: center; font-weight: bold;"><%= mensagem %></p>
+  <% } %>
+
+  <div class="dashboard-grid">
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Total de Produtos em Estoque</div>
+      <div class="dashboard-card-value"><%= data.totalEstoque %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Total de Categorias</div>
+      <div class="dashboard-card-value"><%= data.totalCategorias %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Valor Total em Estoque</div>
+      <div class="dashboard-card-value">R$ <%= data.valorTotalEstoque %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Produtos Abaixo do Estoque Mínimo</div>
+      <div class="dashboard-card-value"><%= data.produtosAbaixoMinimo %></div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+      <div class="dashboard-card-title">Valor em Estoque por Categoria</div>
+      <div class="chart-wrapper">
+        <canvas id="categoriaChart"></canvas>
+      </div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+      <div class="dashboard-card-title">Estoque por Produto</div>
+      <div class="chart-wrapper">
+        <canvas id="produtoChart"></canvas>
+      </div>
+    </div>
+
+    <div class="tabela-container">
+      <h2>Produtos Abaixo do Estoque Mínimo</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 8%;">ID</th>
+            <th style="width: 18%;">Nome</th>
+            <th style="width: 12%;">Estoque</th>
+            <th style="width: 18%;">Estoque Mínimo</th>
+            <th style="width: 16%;">Valor</th>
+            <th style="width: 12%;">Imagem</th>
+            <th style="width: 16%;">Categoria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (data.produtosAbaixoMinimoList && data.produtosAbaixoMinimoList.length > 0) { %>
+            <% data.produtosAbaixoMinimoList.forEach(produto => { %>
+              <tr>
+                <td><%= produto.id_produto %></td>
+                <td><%= produto.nome_produto %></td>
+                <td><%= produto.estoque %></td>
+                <td><%= produto.estoque_minimo %></td>
+                <td>R$ <%= (parseFloat(produto.valor) || 0).toFixed(2).replace('.', ',') %></td>
+                <td>
+                  <img src="<%= produto.imagem %>" alt="<%= produto.nome_produto %>" style="width: 3rem; height: 3rem; object-fit: cover; border-radius: 4px;">
+                </td>
+                <td><%= produto.nome_categoria %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="7" style="text-align: center;">Nenhum produto abaixo do estoque mínimo.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+  const corTexto = '#f7f3e9';
+  const corGrade = 'rgba(212, 192, 165, 0.15)';
+
+  // 1. Gráfico de Pizza (Categorias) em tons de vermelho
+  const dadosCategorias = {
+    labels: <%- JSON.stringify(data.categorias.labels || []) %>,
+    datasets: [{
+      label: 'Valor em Estoque (R$)',
+      data: <%- JSON.stringify(data.categorias.values || []) %>,
+      backgroundColor: [
+        '#7f1d1d', // Vermelho bem escuro
+        '#b91c1c', // Vermelho forte
+        '#dc2626', // Vermelho médio
+        '#ef4444', // Vermelho vivo
+        '#f87171', // Vermelho claro
+        '#fca5a5'  // Vermelho bem suave
+      ],
+      borderColor: '#201d16',
+      borderWidth: 2,
+      hoverOffset: 8
+    }]
+  };
+
+  new Chart(document.getElementById('categoriaChart'), {
+    type: 'pie',
+    data: dadosCategorias,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: {
+            color: corTexto,
+            padding: 16,
+            boxWidth: 14
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.label}: R$ ${Number(ctx.raw).toFixed(2).replace('.', ',')}`
+          }
+        }
+      }
+    }
+  });
+
+  // 2. Gráfico de Colunas (Produtos) em branco suave
+  const dadosProdutos = {
+    labels: <%- JSON.stringify(data.produtos.labels || []) %>,
+    datasets: [{
+      label: 'Quantidade em Estoque',
+      data: <%- JSON.stringify(data.produtos.values || []) %>,
+      backgroundColor: 'rgba(247, 243, 233, 0.78)',
+      hoverBackgroundColor: 'rgba(247, 243, 233, 0.95)',
+      borderColor: 'rgba(247, 243, 233, 0.9)',
+      borderWidth: 1,
+      borderRadius: 6
+    }]
+  };
+
+  new Chart(document.getElementById('produtoChart'), {
+    type: 'bar',
+    data: dadosProdutos,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: {
+          ticks: { color: corTexto },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: corTexto },
+          grid: { color: corGrade }
+        }
+      }
+    }
+  });
+</script>

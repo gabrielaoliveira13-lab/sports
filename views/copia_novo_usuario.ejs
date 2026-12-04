@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armazem Minecraft - Track Sports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="margin: 0; padding: 0;">
+    <!-- Estrutura principal dividida em duas colunas -->
+    <div class="layout-colunas-novo">
+       
+        <!-- BARRA LATERAL (Nova) -->
+        <aside class="sidebar-ampliada">
+            <div class="sidebar-topo-ampliada">
+                <span class="titulo-sidebar">Mais organização <br> para um ensino</span>
+                <span class="titulo-sidebar destaque-titulo-sidebar">mais forte.</span>
+            </div>
+            <div class="linha-vermelha"></div>
+           
+            <!-- colocar aqui a barra lateral esquerda -->
+
+            <!-- Botão de Login no Rodapé da Barra Lateral -->
+            <div class="sidebar-footer-nova">
+                <a href="/usuarios/login" class="link-vertical-novo btn-login-novo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                    Login
+                </a>
+            </div>
+        </aside>
+
+        <!-- ÁREA CENTRAL (Onde as outras páginas carregam) -->
+        <main class="conteudo-principal-novo">
+            <div class="area-renderizacao">
+                
+                <div class="card card-login">
+                    <h1 class="card-title"> Cadastro</h1>
+                    <form action="/usuarios/cadastro" method="post" class="form-login">
+                        <label for="name" class="label">Nome: </label>
+                        <input type="text" id="nome" name="nome" required class="input-form">
+                        <label for="usuario" class="label">Usuário: </label>
+                        <input type="text" id="usuario" name="usuario" required class="input-form">
+                        <label for="senha" class="label">Senha: </label>
+                        <input type="password" id="senha" name="senha" required class="input-form">
+                        <button type="submit" class="botao-form botao-cadastrar">Cadastrar</button>
+                    
+                    </form>
+                </div>
+
+
+            </div>
+
+            <footer class="rodape-novo">
+                &copy; 2026 SESI / SENAI
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
+
+

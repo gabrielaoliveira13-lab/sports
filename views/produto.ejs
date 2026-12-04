@@ -1,0 +1,64 @@
+<div class="header-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 20px;">
+    
+    <!-- Lado Esquerdo: Pesquisa -->
+    <div style="flex: 1; display: flex; justify-content: flex-start;">
+        <form action="/produtos/pesquisar" method="post" class="form-pesquisa">
+            <input type="text" name="pesquisa" placeholder="Pesquisar" class="input-pesquisa">
+            <button class="botao-pesquisa">&#128270;</button>
+        </form>
+    </div>
+
+    <!-- Centro: Título -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <h2 style="margin: 0; color: red; font-size: 60px; font-family: 'Bebas Neue', 'Impact', sans-serif; letter-spacing: 2px;">
+            Produtos
+        </h2>
+    </div>
+
+    <!-- Lado Direito: Botão Adicionar -->
+    <div style="flex: 1; display: flex; justify-content: flex-end;">
+        <form action="/produtos/novo_produto" method="get">
+            <button class="botao-acao botao-incluir">&#43;</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Container que organiza os cards em grid -->
+<div class="produtos-grid">
+   
+    <% produtos.forEach(produto => { %>
+        <!-- Estrutura individual do card -->
+        <div class="card-produto">
+           
+            <!-- Imagem do produto -->
+            <div class="produto-imagem-container">
+                <img src="<%= produto.imagem %>" alt="<%= produto.nome_produto %>" class="produto-imagem">
+            </div>
+           
+            <!-- Informações do produto -->
+            <div class="produto-info">
+                <h3 class="produto-nome"><%= produto.nome_produto %></h3>
+                <p><strong>Categoria:</strong> <%= produto.nome_categoria %></p>
+                <p><strong>Estoque:</strong> <%= produto.estoque %></p>
+                <p><strong>Estoque Mínimo:</strong> <%= produto.estoque_minimo %></p>
+                <p><strong>Valor:</strong> R$ <%= produto.valor %></p>
+            </div>
+           
+            <!-- Botões de ação alinhados lado a lado -->
+            <div class="acoes-card">
+                <!-- Botão Editar -->
+                <form action="/produtos/alterar/<%= produto.id_produto %>" method="get" class="form-acoes">
+                    <button class="botao-acao editar" title="Editar">&#128393;</button>
+                </form>
+               
+                <!-- Botão Excluir -->
+                <form action="/produtos/excluir/<%= produto.id_produto %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
+                    <button class="botao-acao remover" title="Excluir">&#128465;</button>
+                </form>
+            </div>
+           
+        </div>
+    <% }) %>
+
+</div>

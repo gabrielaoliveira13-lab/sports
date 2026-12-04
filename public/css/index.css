@@ -1,0 +1,456 @@
+
+/* ========================================
+   TRACKSPORT - LANDING PAGE
+   Cores: Preto, Branco e Vermelho
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101012;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   INÍCIO E MENU
+======================================== */
+
+.inicio {
+    width: 100%;
+    min-height: 100vh;
+    background: #101012;
+}
+
+.menu-landing {
+    width: 100%;
+    height: 95px;
+    background: #050505;
+    border-bottom: 1px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 5%;
+}
+
+/* LOGO */
+
+.logo-landing {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo-landing span:last-child {
+    color: #e51b2b;
+}
+
+.logo-icone {
+    background: #e51b2b;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+/* LINKS */
+
+.links-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.links-menu a,
+.botoes-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.links-menu a:hover,
+.botoes-menu a:hover {
+    color: #e51b2b;
+}
+
+/* BOTÕES DO MENU */
+
+.botoes-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.botoes-menu .botao-cadastro {
+    background: #e51b2b;
+    padding: 12px 22px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.botoes-menu .botao-cadastro:hover {
+    background: #b91220;
+    color: white;
+}
+
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
+
+.conteudo-inicio {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.etiqueta-inicio {
+    background: #e7fff1;
+    color: #111;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.conteudo-inicio h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.conteudo-inicio p {
+    color: #ed2636;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.botao-comecar {
+    background: #e51b2b;
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-comecar:hover {
+    background: #b91220;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #e51b2b55;
+}
+
+/* ========================================
+   INDICADORES
+======================================== */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    padding: 45px 5% 60px;
+    gap: 20px;
+}
+
+.indicadores h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.indicadores p {
+    font-size: 12px;
+    color: #ddd;
+}
+
+/* ========================================
+   FUNCIONALIDADES
+======================================== */
+
+.funcionalidades {
+    background: #101012;
+    padding: 80px 5%;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.titulo-secao h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.titulo-secao p {
+    color: #e51b2b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CARDS */
+
+.cards-funcionalidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 18px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.card-funcionalidade {
+    min-height: 175px;
+    padding: 28px 25px;
+    border: 1px solid #d7192b;
+    border-radius: 13px;
+    background: #131315;
+    transition: 0.3s;
+}
+
+.card-funcionalidade:hover {
+    transform: translateY(-6px);
+    background: #1b1517;
+    box-shadow: 0 8px 25px #e51b2b22;
+}
+
+.card-funcionalidade span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.card-funcionalidade h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card-funcionalidade p {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   COMO FUNCIONA
+======================================== */
+
+.como-funciona {
+    background: #111113;
+    padding: 90px 5%;
+}
+
+.cards-passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card-passo {
+    border: 1px solid #d7192b;
+    border-radius: 13px;
+    padding: 25px 18px;
+    min-height: 180px;
+    background: #131315;
+    transition: 0.3s;
+}
+
+.card-passo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #e51b2b22;
+}
+
+.card-passo h3 {
+    color: #e51b2b;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.card-passo h4 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card-passo p {
+    font-size: 13px;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* ========================================
+   CHAMADA FINAL
+======================================== */
+
+.chamada-final {
+    text-align: center;
+    padding: 85px 20px;
+    background: #0b0b0d;
+}
+
+.chamada-final h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.chamada-final p {
+    color: #ccc;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.rodape-landing {
+    background: #050505;
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.rodape-landing h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.rodape-landing h3 span {
+    color: #e51b2b;
+}
+
+.rodape-landing p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ========================================
+   MENSAGEM DE ALERTA
+======================================== */
+
+.mensagem-alerta {
+    background: #1b1517;
+    color: #fff;
+    border: 1px solid #e51b2b;
+    padding: 15px;
+    text-align: center;
+    margin: 15px;
+    border-radius: 8px;
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .menu-landing {
+        padding: 20px;
+    }
+
+    .links-menu {
+        gap: 15px;
+    }
+
+    .cards-funcionalidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .conteudo-inicio h1 {
+        font-size: 36px;
+    }
+
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    .menu-landing {
+        height: auto;
+        flex-direction: column;
+        gap: 20px;
+        padding: 22px 15px;
+    }
+
+    .links-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .links-menu a,
+    .botoes-menu a {
+        font-size: 12px;
+    }
+
+    .botoes-menu {
+        gap: 20px;
+    }
+
+    .conteudo-inicio {
+        padding: 70px 20px 35px;
+    }
+
+    .conteudo-inicio h1 {
+        font-size: 30px;
+    }
+
+    .conteudo-inicio p {
+        font-size: 14px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 15px;
+    }
+
+    .indicadores h2 {
+        font-size: 23px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 25px;
+    }
+
+    .cards-funcionalidades {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-passos {
+        grid-template-columns: 1fr;
+    }
+
+    .chamada-final h2 {
+        font-size: 25px;
+    }
+
+}

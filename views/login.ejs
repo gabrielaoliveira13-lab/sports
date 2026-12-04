@@ -1,0 +1,94 @@
+<div class="card card-login">
+
+    <div class="login-header">
+        <img src="/img/logo.png.png" alt="Track sport" class="rounded-lg" height="200">
+        <h1 class="card-title">
+            
+            Acesse sua conta Track Sports
+        </h1>
+    </div>
+
+    <% if(mensagem) { %>
+        <p class="mensagem-alerta">
+            <%= mensagem %>
+        </p>
+    <% } %>
+
+    <form action="/usuarios/login" method="post" class="form-login">
+
+        <div class="campo-login">
+
+            <label for="usuario" class="label">
+                Usuário
+            </label>
+
+            <div class="input-container">
+                <span class="icone-usuario"></span>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    required
+                    class="input-form"
+                    placeholder="Digite seu usuário">
+            </div>
+
+        </div>
+
+        <div class="campo-login">
+
+            <label for="senha" class="label">
+                Senha
+            </label>
+
+            <div class="input-container">
+                <span class="icone-cadeado"></span>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    required
+                    class="input-form"
+                    placeholder="Digite sua senha">
+
+                <button
+                    type="button"
+                    class="mostrar-senha"
+                    onclick="mostrarSenha()">
+                    👁
+                </button>
+            </div>
+
+        </div>
+
+        <button type="submit" class="botao-form botao-entrar">
+            Entrar na plataforma →
+        </button>
+
+        <div class="login-footer">
+            <span>Não tem uma conta?</span>
+
+            <a href="/usuarios/novo_usuario" class="link-claro">
+                Cadastre-se
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function mostrarSenha() {
+
+        let senha = document.getElementById("senha");
+
+        if (senha.type == "password") {
+            senha.type = "text";
+        } else {
+            senha.type = "password";
+        }
+
+    }
+</script>
